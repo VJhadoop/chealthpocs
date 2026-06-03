@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mendy — Care that connects. Insights that empower.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C8973B;
+    --gold-light: #E8BF7A;
+    --gold-pale: #F5E6C8;
+    --gold-glow: rgba(200, 151, 59, 0.15);
+    --teal: #1A5248;
+    --teal-mid: #2D7A6A;
+    --cream: #FAF6EE;
+    --cream-dark: #F0E8D8;
+    --warm-white: #FFFDF8;
+    --text-dark: #1C1A14;
+    --text-mid: #4A4235;
+    --text-muted: #8A7D68;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(250, 246, 238, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 151, 59, 0.15);
+    transition: all 0.3s;
+  }
+
+  .nav-logo { display: flex; align-items: center; gap: 0.6rem; }
+  .nav-heart { width: 28px; height: 28px; }
+
+  .nav-wordmark {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--teal);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--teal);
+    color: var(--cream) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2rem;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.1em !important;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--teal-mid) !important; color: var(--cream) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .hero-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,151,59,0.18) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    animation: floatOrb 8s ease-in-out infinite;
+  }
+
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,82,72,0.12) 0%, transparent 70%);
+    bottom: 50px; left: -50px;
+    animation: floatOrb 11s ease-in-out infinite reverse;
+  }
+
+  @keyframes floatOrb {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -30px); }
+  }
+
+  .hero-content {
+    text-align: center;
+    max-width: 800px;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--gold-pale);
+    border: 1px solid rgba(200,151,59,0.3);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s ease forwards;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero-heart-icon {
+    display: block; margin: 0 auto 1.5rem;
+    opacity: 0;
+    animation: heartReveal 1.2s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes heartReveal {
+    0% { opacity: 0; transform: scale(0.4) rotate(-15deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--teal);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s ease forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto 3rem;
+    line-height: 1.75;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s ease forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s 1s ease forwards;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: var(--cream);
+    padding: 0.85rem 2.2rem;
+    border-radius: 3rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: none; cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--teal-mid); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--teal);
+    padding: 0.85rem 2.2rem;
+    border-radius: 3rem;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: 1.5px solid rgba(26,82,72,0.3);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover { border-color: var(--teal); background: rgba(26,82,72,0.05); transform: translateY(-2px); }
+
+  .hero-scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s 2s ease forwards;
+  }
+
+  .scroll-text { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(24px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--teal);
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats-strip::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 120px);
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1rem 2rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    position: relative; z-index: 1;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(250,246,238,0.65);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 7rem 3rem;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-body {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 580px;
+  }
+
+  /* ── STORY SECTION ── */
+  #story { background: var(--warm-white); }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .story-text-block { }
+
+  .story-visual {
+    position: relative;
+  }
+
+  .phone-mockup {
+    width: 260px;
+    margin: 0 auto;
+    display: block;
+    position: relative;
+  }
+
+  .phone-frame {
+    background: var(--teal);
+    border-radius: 2.5rem;
+    padding: 0.8rem;
+    box-shadow: 0 40px 80px rgba(26,82,72,0.25), 0 0 0 1px rgba(26,82,72,0.15);
+  }
+
+  .phone-screen {
+    background: var(--cream);
+    border-radius: 2rem;
+    padding: 1.5rem 1.2rem;
+    min-height: 420px;
+    overflow: hidden;
+  }
+
+  .phone-status-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+  }
+
+  .phone-app-header {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .phone-app-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--teal);
+    font-weight: 400;
+  }
+
+  .overview-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    border: 1px solid rgba(200,151,59,0.1);
+  }
+
+  .overview-title { font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; }
+
+  .metric-row {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem;
+  }
+
+  .metric-name { font-size: 0.65rem; color: var(--text-mid); display: flex; align-items: center; gap: 0.3rem; }
+
+  .metric-bar-wrap { flex: 1; margin: 0 0.5rem; height: 4px; background: var(--cream-dark); border-radius: 2px; overflow: hidden; }
+
+  .metric-bar { height: 100%; border-radius: 2px; background: var(--gold); animation: barGrow 1.5s ease-out forwards; transform-origin: left; }
+
+  @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .metric-pct { font-size: 0.6rem; font-weight: 500; color: var(--teal); }
+
+  .insight-card {
+    background: var(--teal);
+    border-radius: 1rem;
+    padding: 0.8rem 1rem;
+    display: flex; align-items: flex-start; gap: 0.5rem;
+  }
+
+  .insight-flag { font-size: 0.7rem; }
+
+  .insight-text { font-size: 0.6rem; color: rgba(250,246,238,0.85); line-height: 1.5; }
+
+  .insight-label { font-size: 0.55rem; color: var(--gold-light); font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; }
+
+  .story-floating-card {
+    position: absolute;
+    background: white;
+    border: 1px solid rgba(200,151,59,0.2);
+    border-radius: 1rem;
+    padding: 0.8rem 1.1rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    font-size: 0.72rem;
+  }
+
+  .floating-card-1 {
+    top: -20px; right: -40px;
+    animation: floatCard1 4s ease-in-out infinite;
+  }
+
+  .floating-card-2 {
+    bottom: 60px; left: -50px;
+    animation: floatCard2 5s ease-in-out infinite;
+  }
+
+  @keyframes floatCard1 {
+    0%, 100% { transform: translateY(0) rotate(2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+
+  @keyframes floatCard2 {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(-2deg); }
+  }
+
+  .fc-label { font-size: 0.58rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.25rem; }
+  .fc-value { font-family: var(--font-display); font-size: 1.4rem; font-weight: 300; color: var(--teal); }
+  .fc-sub { font-size: 0.58rem; color: var(--gold); }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--cream); }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .pillar-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(200,151,59,0.15);
+    border-radius: 1.5rem;
+    padding: 2rem 1.5rem;
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pillar-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .pillar-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,82,72,0.1); }
+  .pillar-card:hover::before { transform: scaleX(1); }
+
+  .pillar-icon {
+    width: 52px; height: 52px;
+    background: var(--gold-pale);
+    border-radius: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .pillar-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+
+  .pillar-body {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── WHO IT'S FOR ── */
+  #who { background: var(--warm-white); }
+
+  .personas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .persona-card {
+    border-radius: 1.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .persona-family {
+    background: linear-gradient(135deg, #F5E6C8 0%, #E8BF7A 100%);
+  }
+
+  .persona-counsellor {
+    background: linear-gradient(135deg, #E1EDE9 0%, #C8DDD7 100%);
+  }
+
+  .persona-content {
+    padding: 2.5rem;
+  }
+
+  .persona-icon-wrap {
+    width: 60px; height: 60px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .persona-tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .persona-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  .persona-body {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .persona-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .persona-features li {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--text-mid);
+  }
+
+  .pf-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── DASHBOARD PREVIEW ── */
+  #dashboard { background: var(--teal); padding: 7rem 3rem; }
+
+  #dashboard .section-label { color: var(--gold-light); }
+  #dashboard .section-title { color: var(--cream); }
+  #dashboard .section-body { color: rgba(250,246,238,0.7); }
+
+  .dashboard-preview {
+    margin-top: 4rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .dash-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .dash-logo { display: flex; align-items: center; gap: 0.5rem; }
+  .dash-logo-text { font-family: var(--font-display); font-size: 1.2rem; color: var(--cream); }
+
+  .dash-nav-tabs { display: flex; gap: 1.5rem; }
+  .dash-tab { font-size: 0.75rem; color: rgba(250,246,238,0.5); letter-spacing: 0.06em; padding-bottom: 0.3rem; cursor: default; }
+  .dash-tab.active { color: var(--gold-light); border-bottom: 1.5px solid var(--gold); }
+
+  .dash-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .dash-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1rem;
+    padding: 1.2rem 1.5rem;
+  }
+
+  .dash-card-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,246,238,0.45); margin-bottom: 0.4rem; }
+  .dash-card-value { font-family: var(--font-display); font-size: 2rem; font-weight: 300; color: var(--cream); line-height: 1; }
+  .dash-card-sub { font-size: 0.68rem; color: rgba(250,246,238,0.45); margin-top: 0.3rem; }
+
+  .score-ring-wrap { display: flex; align-items: center; gap: 1.5rem; }
+
+  .score-ring {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold) 0% 78%, rgba(255,255,255,0.1) 78% 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .score-inner {
+    width: 68px; height: 68px;
+    background: rgba(26,82,72,0.8);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+
+  .score-num { font-family: var(--font-display); font-size: 1.5rem; color: var(--cream); line-height: 1; }
+  .score-out { font-size: 0.5rem; color: rgba(250,246,238,0.5); }
+
+  .score-metrics { display: flex; flex-direction: column; gap: 0.5rem; }
+  .sm-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .sm-label { font-size: 0.62rem; color: rgba(250,246,238,0.6); }
+  .sm-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+  .sm-fill { height: 100%; background: var(--gold); border-radius: 2px; }
+  .sm-val { font-size: 0.62rem; color: var(--gold-light); min-width: 28px; text-align: right; }
+
+  .dash-insight-card {
+    background: rgba(200,151,59,0.12);
+    border: 1px solid rgba(200,151,59,0.25);
+    border-radius: 1rem;
+    padding: 1rem 1.2rem;
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .insight-icon-circle {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+
+  .insight-main { font-size: 0.82rem; color: var(--cream); font-weight: 400; }
+  .insight-detail { font-size: 0.72rem; color: rgba(250,246,238,0.55); margin-top: 0.15rem; }
+
+  .dash-post-btn {
+    margin-left: auto;
+    background: var(--gold);
+    color: var(--teal);
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: default;
+    flex-shrink: 0;
+  }
+
+  /* ── BRAND PILLARS ── */
+  #brand { background: var(--cream); }
+
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border: 1px solid rgba(200,151,59,0.15);
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .brand-pillar {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid rgba(200,151,59,0.15);
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: background 0.3s;
+  }
+
+  .brand-pillar:last-child { border-right: none; }
+  .brand-pillar:hover { background: rgba(200,151,59,0.05); }
+
+  .brand-pillar-icon { font-size: 1.6rem; }
+
+  .brand-pillar-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--teal);
+  }
+
+  .brand-pillar-text { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ── INVESTOR SECTION ── */
+  #invest { background: var(--warm-white); }
+
+  .invest-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .invest-points { display: flex; flex-direction: column; gap: 2rem; margin-top: 1rem; }
+
+  .invest-point {
+    display: flex; gap: 1.2rem;
+  }
+
+  .invest-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold-pale);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 3rem;
+  }
+
+  .invest-text-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--teal);
+    margin-bottom: 0.35rem;
+  }
+
+  .invest-text-body { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+  .market-visual {
+    background: var(--cream);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    border: 1px solid rgba(200,151,59,0.15);
+  }
+
+  .market-title { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+  .market-circles {
+    display: flex; align-items: center; justify-content: center; gap: -1rem;
+    position: relative; height: 200px;
+  }
+
+  .market-circle {
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: absolute;
+  }
+
+  .mc-1 { width: 180px; height: 180px; background: rgba(200,151,59,0.15); border: 2px solid rgba(200,151,59,0.3); left: 10px; top: 10px; }
+  .mc-2 { width: 130px; height: 130px; background: rgba(200,151,59,0.25); border: 2px solid rgba(200,151,59,0.4); left: 60px; top: 35px; }
+  .mc-3 { width: 90px; height: 90px; background: rgba(200,151,59,0.4); border: 2px solid var(--gold); left: 90px; top: 55px; }
+
+  .mc-label { font-family: var(--font-display); font-size: 0.8rem; color: var(--teal); text-align: center; line-height: 1.2; }
+  .mc-val { font-size: 0.62rem; color: var(--text-muted); text-align: center; }
+
+  .market-stats { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .ms-item { flex: 1; background: white; border-radius: 0.75rem; padding: 1rem; border: 1px solid rgba(200,151,59,0.1); }
+  .ms-val { font-family: var(--font-display); font-size: 1.6rem; font-weight: 300; color: var(--teal); }
+  .ms-label { font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--teal);
+    text-align: center;
+    padding: 8rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,151,59,0.15) 0%, transparent 60%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cta-inner { position: relative; z-index: 2; }
+
+  .cta-tagline {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-title em { font-style: italic; color: var(--gold-light); }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(250,246,238,0.6);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .cta-btn-primary {
+    background: var(--gold);
+    color: var(--teal);
+    padding: 1rem 2.5rem;
+    border-radius: 3rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: all 0.25s;
+    border: none; cursor: pointer;
+  }
+
+  .cta-btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .cta-btn-ghost {
+    background: transparent;
+    color: rgba(250,246,238,0.8);
+    padding: 1rem 2.5rem;
+    border-radius: 3rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(250,246,238,0.2);
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .cta-btn-ghost:hover { border-color: rgba(250,246,238,0.5); background: rgba(255,255,255,0.05); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo { display: flex; align-items: center; gap: 0.5rem; }
+  .footer-brand { font-family: var(--font-display); font-size: 1.4rem; color: var(--cream); font-weight: 300; }
+  .footer-tagline { font-size: 0.72rem; color: rgba(250,246,238,0.35); margin-top: 0.2rem; letter-spacing: 0.05em; }
+
+  .footer-copy { font-size: 0.72rem; color: rgba(250,246,238,0.3); letter-spacing: 0.05em; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg class="nav-heart" viewBox="0 0 28 28" fill="none">
+      <path d="M14 24s-9-6.5-9-13a5.5 5.5 0 0 1 9-4.2A5.5 5.5 0 0 1 23 11c0 6.5-9 13-9 13z" stroke="#C8973B" stroke-width="1.5" fill="rgba(200,151,59,0.12)"/>
+    </svg>
+    <span class="nav-wordmark">mendy</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#story">Platform</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#who">Who it's for</a></li>
+    <li><a href="#invest">Investors</a></li>
+    <li><a href="#cta" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-orb orb-1"></div>
+  <div class="hero-bg-orb orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Now open for Series A
+    </div>
+
+    <svg class="hero-heart-icon" width="72" height="72" viewBox="0 0 72 72" fill="none">
+      <defs>
+        <radialGradient id="hg" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#E8BF7A"/>
+          <stop offset="100%" stop-color="#C8973B"/>
+        </radialGradient>
+      </defs>
+      <path d="M36 62s-24-16.5-24-33a14 14 0 0 1 24-10.6A14 14 0 0 1 60 29c0 16.5-24 33-24 33z" fill="url(#hg)" opacity="0.9"/>
+    </svg>
+
+    <h1 class="hero-title">
+      Care that connects.<br>
+      <em>Insights that empower.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Mendy is a family health intelligence platform — connecting families, caregivers, and wellness counsellors through real-time data, compassionate insights, and proactive support.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#invest" class="btn-primary">Investor deck</a>
+      <a href="#story" class="btn-outline">See the platform</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-number">2.4B</div>
+    <div class="stat-label">Global wellness market</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">78%</div>
+    <div class="stat-label">Families want connected health</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">4 in 1</div>
+    <div class="stat-label">Track, detect, analyse, act</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">Real time</div>
+    <div class="stat-label">Insights for counsellors</div>
+  </div>
+</div>
+
+<!-- STORY / PLATFORM -->
+<section id="story">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div class="story-text-block reveal">
+        <p class="section-label">The platform</p>
+        <h2 class="section-title">Health intelligence<br>for <em>every family</em></h2>
+        <p class="section-body">
+          Mendy seamlessly brings together wearable data, family context, and AI-powered analysis — giving parents peace of mind, adult children connection, and health counsellors the context they need to provide truly personalised care.
+        </p>
+
+        <div style="margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem;">
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <div style="width: 36px; height: 36px; background: var(--gold-pale); border-radius: 0.6rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2a7 7 0 1 1 0 14A7 7 0 0 1 9 2zm0 3v4l3 2" stroke="#C8973B" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 500; color: var(--teal); margin-bottom: 0.2rem;">Smartwatch & app sync</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">Continuous health data — steps, heart rate, sleep, mood — automatically synced to the Mendy cloud.</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <div style="width: 36px; height: 36px; background: var(--gold-pale); border-radius: 0.6rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="#C8973B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 500; color: var(--teal); margin-bottom: 0.2rem;">AI-powered insights</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">Pattern detection flags changes before they become problems. Counsellors receive actionable nudges, not noise.</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <div style="width: 36px; height: 36px; background: var(--gold-pale); border-radius: 0.6rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 13c1.5-2 4-3 5-3s3.5 1 5 3M9 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" stroke="#C8973B" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 500; color: var(--teal); margin-bottom: 0.2rem;">Family connection layer</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">Adult children stay connected to elderly parents through gentle awareness — without surveillance.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="story-visual reveal reveal-delay-2" style="display: flex; justify-content: center; position: relative; padding: 2rem;">
+        <div class="story-floating-card floating-card-1">
+          <div class="fc-label">Today's score</div>
+          <div class="fc-value" style="color: var(--teal);">78 <span style="font-size: 0.9rem; color: var(--gold);">/ 100</span></div>
+          <div class="fc-sub">↑ 4 pts from yesterday</div>
+        </div>
+
+        <div class="phone-mockup">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-status-bar">
+                <span>9:41 AM</span>
+                <span>⚡ 87%</span>
+              </div>
+              <div class="phone-app-header">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M10 17s-7-4.8-7-9.5a5 5 0 0 1 7-4.6A5 5 0 0 1 17 7.5C17 12.2 10 17 10 17z" fill="rgba(200,151,59,0.3)" stroke="#C8973B" stroke-width="1.2"/>
+                </svg>
+                <span class="phone-app-name">mendy</span>
+              </div>
+
+              <div style="font-size: 0.62rem; color: var(--text-muted); margin-bottom: 0.3rem;">Today's overview</div>
+              <div style="font-size: 0.55rem; color: var(--text-muted); margin-bottom: 1rem; opacity: 0.7;">Your wellness at a glance</div>
+
+              <div class="overview-card">
+                <div class="overview-title">Metrics</div>
+                <div class="metric-row">
+                  <div class="metric-name">Activity</div>
+                  <div class="metric-bar-wrap"><div class="metric-bar" style="width: 74%;"></div></div>
+                  <div class="metric-pct">74%</div>
+                </div>
+                <div class="metric-row">
+                  <div class="metric-name">Sleep</div>
+                  <div class="metric-bar-wrap"><div class="metric-bar" style="width: 82%; animation-delay: 0.2s;"></div></div>
+                  <div class="metric-pct">82%</div>
+                </div>
+                <div class="metric-row">
+                  <div class="metric-name">Mood</div>
+                  <div class="metric-bar-wrap"><div class="metric-bar" style="width: 68%; animation-delay: 0.4s;"></div></div>
+                  <div class="metric-pct">68%</div>
+                </div>
+                <div class="metric-row">
+                  <div class="metric-name">Engagement</div>
+                  <div class="metric-bar-wrap"><div class="metric-bar" style="width: 76%; animation-delay: 0.6s;"></div></div>
+                  <div class="metric-pct">76%</div>
+                </div>
+              </div>
+
+              <div class="insight-card">
+                <div style="font-size: 0.9rem;">🌙</div>
+                <div>
+                  <div class="insight-label">Insight</div>
+                  <div class="insight-text">Evening stress noticed — consider a short wind-down routine tonight.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-floating-card floating-card-2">
+          <div class="fc-label">Syncing</div>
+          <div class="fc-value">96%</div>
+          <div class="fc-sub" style="color: var(--gold);">✓ All devices connected</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">How it works</p>
+      <h2 class="section-title">Four pillars of<br><em>smarter care</em></h2>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card reveal reveal-delay-1">
+        <div class="pillar-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <circle cx="13" cy="13" r="5" stroke="#C8973B" stroke-width="1.5"/>
+            <path d="M13 3v3M13 20v3M3 13h3M20 13h3" stroke="#C8973B" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pillar-title">Detect early.</div>
+        <div class="pillar-body">Subtle changes in activity, sleep, and mood patterns are identified weeks before they escalate — giving families and counsellors time to act.</div>
+      </div>
+
+      <div class="pillar-card reveal reveal-delay-2">
+        <div class="pillar-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <polyline points="3,18 9,10 15,14 23,6" stroke="#C8973B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="9" cy="10" r="2" fill="#C8973B" opacity="0.4"/>
+            <circle cx="15" cy="14" r="2" fill="#C8973B" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="pillar-title">Track.</div>
+        <div class="pillar-body">Continuous, passive data collection through wearables and the Mendy app — no manual logging. Health history builds itself over time.</div>
+      </div>
+
+      <div class="pillar-card reveal reveal-delay-3">
+        <div class="pillar-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <rect x="4" y="14" width="4" height="8" rx="1" fill="#C8973B" opacity="0.5"/>
+            <rect x="11" y="9" width="4" height="13" rx="1" fill="#C8973B" opacity="0.7"/>
+            <rect x="18" y="4" width="4" height="18" rx="1" fill="#C8973B"/>
+          </svg>
+        </div>
+        <div class="pillar-title">Analyse.</div>
+        <div class="pillar-body">AI synthesises data across family members, flags trends, and surfaces a client score — a single number that tells the full wellness story.</div>
+      </div>
+
+      <div class="pillar-card reveal reveal-delay-4">
+        <div class="pillar-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <path d="M8 13l4 4 6-7" stroke="#C8973B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="13" cy="13" r="9" stroke="#C8973B" stroke-width="1.3" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="pillar-title">Act.</div>
+        <div class="pillar-body">Counsellors post personalised tips, affirmations, and resources directly to the family's wall — turning insight into action, instantly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section id="who">
+  <div class="section-inner">
+    <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto 4rem;">
+      <p class="section-label">Who it's for</p>
+      <h2 class="section-title">Built for <em>everyone</em><br>who cares</h2>
+      <p class="section-body" style="margin: 0 auto;">Mendy serves two interconnected audiences — families who want peace of mind, and the wellness professionals who support them.</p>
+    </div>
+
+    <div class="personas-grid">
+      <div class="persona-card persona-family reveal">
+        <div class="persona-content">
+          <div class="persona-icon-wrap">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <circle cx="10" cy="9" r="4" stroke="#1A5248" stroke-width="1.5"/>
+              <circle cx="20" cy="9" r="4" stroke="#1A5248" stroke-width="1.5"/>
+              <path d="M2 24c0-4 3.6-6 8-6s8 2 8 6" stroke="#1A5248" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M22 18c2.5 0 5 1.2 6 4.5" stroke="#1A5248" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="persona-tag">For families</div>
+          <div class="persona-title">Stay connected to the ones you love</div>
+          <div class="persona-body">Whether you're an elderly parent wanting independence or an adult child living far away — Mendy keeps your family's health visible and your relationships strong.</div>
+          <ul class="persona-features">
+            <li><div class="pf-dot"></div>Real-time health overview for the whole family</li>
+            <li><div class="pf-dot"></div>Gentle alerts, not surveillance</li>
+            <li><div class="pf-dot"></div>Shared family wall for encouragement</li>
+            <li><div class="pf-dot"></div>Seamless wearable and phone sync</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="persona-card persona-counsellor reveal reveal-delay-2">
+        <div class="persona-content">
+          <div class="persona-icon-wrap">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <rect x="4" y="6" width="22" height="18" rx="3" stroke="#1A5248" stroke-width="1.5"/>
+              <path d="M10 13h10M10 17h6" stroke="#1A5248" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="persona-tag">For counsellors</div>
+          <div class="persona-title">A practice built on real understanding</div>
+          <div class="persona-body">Mendy gives wellness counsellors a professional dashboard with deep client context — mood trends, engagement scores, flagged insights — so every session starts from truth, not guesswork.</div>
+          <ul class="persona-features">
+            <li><div class="pf-dot"></div>Client wellness score and trend dashboard</li>
+            <li><div class="pf-dot"></div>AI-flagged insights and risk signals</li>
+            <li><div class="pf-dot"></div>Post personalised resources directly to families</li>
+            <li><div class="pf-dot"></div>Mood pattern analysis (7-day, 30-day)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section id="dashboard">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">The counsellor dashboard</p>
+      <h2 class="section-title" style="color: var(--cream);">Context that makes<br><em style="color: var(--gold-light);">every session count</em></h2>
+      <p class="section-body" style="color: rgba(250,246,238,0.6);">Everything a counsellor needs — client scores, mood patterns, flagged moments, and action tools — in one beautifully clear interface.</p>
+    </div>
+
+    <div class="dashboard-preview reveal reveal-delay-1">
+      <div class="dash-header">
+        <div class="dash-logo">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 17s-7-4.8-7-9.5a5 5 0 0 1 7-4.6A5 5 0 0 1 17 7.5C17 12.2 10 17 10 17z" fill="rgba(200,151,59,0.3)" stroke="#C8973B" stroke-width="1.2"/>
+          </svg>
+          <span class="dash-logo-text">mendy</span>
+          <span style="font-size: 0.65rem; color: rgba(250,246,238,0.3); margin-left: 0.5rem;">Counsellor Portal</span>
+        </div>
+        <div class="dash-nav-tabs">
+          <div class="dash-tab active">Overview</div>
+          <div class="dash-tab">Clients</div>
+          <div class="dash-tab">Reports</div>
+          <div class="dash-tab">Wall Posts</div>
+        </div>
+        <div style="font-size: 0.68rem; color: rgba(250,246,238,0.4);">Maria Santos — Client View</div>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Score card -->
+        <div class="dash-card">
+          <div class="dash-card-label">Client wellness score</div>
+          <div class="score-ring-wrap" style="margin-top: 0.8rem;">
+            <div class="score-ring">
+              <div class="score-inner">
+                <div class="score-num">78</div>
+                <div class="score-out">/100</div>
+              </div>
+            </div>
+            <div class="score-metrics">
+              <div class="sm-row">
+                <div class="sm-label">Activity</div>
+                <div class="sm-bar"><div class="sm-fill" style="width: 74%;"></div></div>
+                <div class="sm-val">74</div>
+              </div>
+              <div class="sm-row">
+                <div class="sm-label">Sleep</div>
+                <div class="sm-bar"><div class="sm-fill" style="width: 82%;"></div></div>
+                <div class="sm-val">82</div>
+              </div>
+              <div class="sm-row">
+                <div class="sm-label">Mood</div>
+                <div class="sm-bar"><div class="sm-fill" style="width: 68%;"></div></div>
+                <div class="sm-val">68</div>
+              </div>
+              <div class="sm-row">
+                <div class="sm-label">Engagement</div>
+                <div class="sm-bar"><div class="sm-fill" style="width: 76%;"></div></div>
+                <div class="sm-val">76</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="dash-card">
+          <div class="dash-card-label">Trend (7 days)</div>
+          <div class="dash-card-value" style="color: var(--gold-light);">↑ +4</div>
+          <div class="dash-card-sub">Points since last week</div>
+          <div style="margin-top: 1.2rem;">
+            <svg width="100%" height="50" viewBox="0 0 120 50" fill="none" preserveAspectRatio="none">
+              <polyline points="0,40 20,35 40,38 60,28 80,32 100,18 120,14" stroke="#C8973B" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,40 20,35 40,38 60,28 80,32 100,18 120,14 120,50 0,50" fill="rgba(200,151,59,0.08)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-label">Active streak</div>
+          <div class="dash-card-value">12</div>
+          <div class="dash-card-sub">Days consistently active</div>
+          <div style="margin-top: 1rem; display: flex; gap: 4px;">
+            <div style="width: 8px; height: 8px; background: var(--gold); border-radius: 2px; opacity: 0.4;"></div>
+            <div style="width: 8px; height: 8px; background: var(--gold); border-radius: 2px; opacity: 0.5;"></div>
+            <div style="width: 8px; height: 8px; background: var(--gold); border-radius: 2px; opacity: 0.6;"></div>
+            <div style="width: 8px; height: 8px; background: var(--gold); border-radius: 2px; opacity: 0.7;"></div>
+            <div style="width: 8px; height: 8px; background: var(--gold); border-radius: 2px; opacity: 0.8;"></div>
+            <div style="width: 8px; height: 8px; background: var(--gold); border-radius: 2px; opacity: 0.9;"></div>
+            <div style="width: 8px; height: 8px; background: var(--gold); border-radius: 2px;"></div>
+          </div>
+        </div>
+
+        <!-- Flagged insight -->
+        <div class="dash-insight-card">
+          <div class="insight-icon-circle">🌙</div>
+          <div>
+            <div class="insight-main">Evening stress noticed — stress levels rising from 6 PM onwards</div>
+            <div class="insight-detail">Suggested action: post an evening relaxation resource to the family wall</div>
+          </div>
+          <button class="dash-post-btn">Post to wall →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND PILLARS -->
+<section id="brand">
+  <div class="section-inner">
+    <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto 0;">
+      <p class="section-label">Our values</p>
+      <h2 class="section-title">What Mendy<br><em>stands for</em></h2>
+    </div>
+
+    <div class="brand-grid reveal reveal-delay-1">
+      <div class="brand-pillar">
+        <div class="brand-pillar-icon">☀️</div>
+        <div class="brand-pillar-title">Warm sunlight</div>
+        <div class="brand-pillar-text">We design for warmth — in colour, in language, in experience. Health should feel approachable, not clinical.</div>
+      </div>
+      <div class="brand-pillar">
+        <div class="brand-pillar-icon">❤️</div>
+        <div class="brand-pillar-title">Empathy</div>
+        <div class="brand-pillar-text">Every feature begins with the question: does this make someone feel cared for? Technology in service of human connection.</div>
+      </div>
+      <div class="brand-pillar">
+        <div class="brand-pillar-icon">📊</div>
+        <div class="brand-pillar-title">Insight</div>
+        <div class="brand-pillar-text">Data only matters when it leads to understanding. We turn complex health signals into clear, actionable moments.</div>
+      </div>
+      <div class="brand-pillar">
+        <div class="brand-pillar-icon">🤝</div>
+        <div class="brand-pillar-title">Connection</div>
+        <div class="brand-pillar-text">Health is not individual — it's relational. Mendy weaves together families and professionals into a care ecosystem.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTOR -->
+<section id="invest">
+  <div class="section-inner">
+    <div class="invest-grid">
+      <div class="reveal">
+        <p class="section-label">For investors</p>
+        <h2 class="section-title">A platform built<br>for the <em>long arc</em></h2>
+        <p class="section-body">Mendy sits at the convergence of three mega-trends — aging demographics, wearable health data, and the mental wellness movement. We're building infrastructure for a new era of proactive family care.</p>
+
+        <div class="invest-points">
+          <div class="invest-point">
+            <div class="invest-num">01</div>
+            <div>
+              <div class="invest-text-title">Massive & underserved market</div>
+              <div class="invest-text-body">The global digital health market exceeds $2.4B and is growing at 18% CAGR. Family-centred wellness platforms are rare, despite clear demand.</div>
+            </div>
+          </div>
+          <div class="invest-point">
+            <div class="invest-num">02</div>
+            <div>
+              <div class="invest-text-title">Network effects from day one</div>
+              <div class="invest-text-body">Each family added brings counsellors. Each counsellor brings families. The platform gets more valuable with every node added to the network.</div>
+            </div>
+          </div>
+          <div class="invest-point">
+            <div class="invest-num">03</div>
+            <div>
+              <div class="invest-text-title">Recurring, sticky revenue</div>
+              <div class="invest-text-body">SaaS subscription model across family and professional tiers. High retention due to deep data integration and emotional switching costs.</div>
+            </div>
+          </div>
+          <div class="invest-point">
+            <div class="invest-num">04</div>
+            <div>
+              <div class="invest-text-title">Data moat builds over time</div>
+              <div class="invest-text-body">Longitudinal family health data — spanning years and generations — becomes a proprietary dataset that powers increasingly accurate AI insights.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="market-visual reveal reveal-delay-2">
+        <div class="market-title">Total addressable market</div>
+        <div class="market-circles">
+          <div class="market-circle mc-1">
+            <div class="mc-label" style="font-size: 0.7rem; padding: 3rem 1rem 0; position: absolute; top: 0; left: 0; right: 0; text-align: center;">Digital Health</div>
+          </div>
+          <div class="market-circle mc-2">
+            <div class="mc-label" style="font-size: 0.65rem; padding: 1rem; text-align: center;">Family<br>Wellness</div>
+          </div>
+          <div class="market-circle mc-3" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+            <div class="mc-label" style="font-size: 0.6rem; color: var(--teal); font-weight: 600;">Mendy's<br>Focus</div>
+          </div>
+        </div>
+
+        <div class="market-stats">
+          <div class="ms-item">
+            <div class="ms-val">$2.4B</div>
+            <div class="ms-label">Total market</div>
+          </div>
+          <div class="ms-item">
+            <div class="ms-val">18%</div>
+            <div class="ms-label">CAGR</div>
+          </div>
+          <div class="ms-item">
+            <div class="ms-val">Series A</div>
+            <div class="ms-label">Current round</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding: 1.2rem; background: var(--teal); border-radius: 1rem; text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 1.1rem; color: var(--cream); font-weight: 300; margin-bottom: 0.3rem;">Stronger families.</div>
+          <div style="font-family: var(--font-display); font-size: 1.1rem; color: var(--cream); font-weight: 300; margin-bottom: 0.3rem;">Smarter care.</div>
+          <div style="font-family: var(--font-display); font-size: 1.1rem; color: var(--gold-light); font-style: italic;">Better outcomes. Together.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner reveal">
+    <p class="cta-tagline">Let's build something meaningful</p>
+    <h2 class="cta-title">Join us in building<br>the future of <em>family health</em></h2>
+    <p class="cta-sub">Whether you're an investor, a wellness professional, or a family ready to feel more connected — Mendy has a place for you. Let's make every moment matter.</p>
+    <div class="cta-actions">
+      <button class="cta-btn-primary">Request investor deck</button>
+      <button class="cta-btn-ghost">Schedule a demo</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <path d="M11 19s-7-4.8-7-9.5a5 5 0 0 1 7-4.6A5 5 0 0 1 18 9.5C18 14.2 11 19 11 19z" fill="rgba(200,151,59,0.3)" stroke="#C8973B" stroke-width="1.2"/>
+      </svg>
+      <span class="footer-brand">mendy</span>
+    </div>
+    <div class="footer-tagline">Care that connects. Insights that empower.</div>
+  </div>
+  <div class="footer-copy">© 2026 Mendy. All rights reserved.</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Animate stat numbers
+  function animateNumber(el, target, suffix='') {
+    let start = 0;
+    const duration = 1800;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        statsObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stat-item').forEach(el => statsObs.observe(el));
+</script>
+
+</body>
+</html>
