@@ -1,17 +1,30 @@
-# Mendy — Docker Deployment
+# Mendy — Digital Ocean Deployment
 
-Static marketing site served via nginx:alpine.
-
-## Files
+## Repo structure
 
 ```
-Dockerfile
-nginx.conf
-.dockerignore
-mendy-marketing-site.html   ← your site (place in same folder)
+your-repo/
+├── .do/
+│   └── app.yaml                  ← DO App Platform spec
+├── Dockerfile
+├── nginx.conf
+├── .dockerignore
+└── mendy-marketing-site.html
 ```
 
-## Build & run locally
+## Deploy via Digital Ocean App Platform
+
+1. Push this entire folder to a GitHub repo
+2. Go to https://cloud.digitalocean.com/apps → **Create App**
+3. Connect your GitHub repo and select the branch
+4. DO auto-detects the Dockerfile — confirm **HTTP port: 8080**
+5. Plan: **Basic XXS ($5/mo)** is enough
+6. Click **Deploy**
+
+The `.do/app.yaml` file pre-configures the service so DO won't prompt
+for an output directory — it reads the spec and uses the Dockerfile directly.
+
+## Build & test locally
 
 ```bash
 docker build -t mendy-site .
@@ -19,58 +32,6 @@ docker run -p 8080:80 mendy-site
 # Open http://localhost:8080
 ```
 
----
+## Update the site
 
-## Deploy to Digital Ocean App Platform (easiest)
-
-1. Push these files (plus `mendy-marketing-site.html`) to a GitHub repo
-2. Go to https://cloud.digitalocean.com/apps → **Create App**
-3. Connect your GitHub repo
-4. Digital Ocean auto-detects the Dockerfile — click **Next**
-5. Plan: **Basic** ($5/mo) is plenty for a static site
-6. Set **HTTP port** to `80`
-7. Click **Deploy**
-
-Your site gets a `*.ondigitalocean.app` URL instantly.
-Add a custom domain in App Settings → Domains.
-
----
-
-## Deploy to Digital Ocean Droplet (manual)
-
-```bash
-# 1. SSH into your droplet
-ssh root@YOUR_DROPLET_IP
-
-# 2. Install Docker
-curl -fsSL https://get.docker.com | sh
-
-# 3. Copy files to droplet (run locally)
-scp Dockerfile nginx.conf .dockerignore mendy-marketing-site.html root@YOUR_DROPLET_IP:/opt/mendy/
-
-# 4. On the droplet — build and run
-cd /opt/mendy
-docker build -t mendy-site .
-docker run -d --restart always -p 80:80 --name mendy mendy-site
-```
-
-### Update the site
-
-```bash
-# Rebuild with new HTML, zero-downtime swap
-docker build -t mendy-site .
-docker stop mendy && docker rm mendy
-docker run -d --restart always -p 80:80 --name mendy mendy-site
-```
-
----
-
-## Health check
-
-Digital Ocean App Platform pings `/health` — it returns `200 ok`.
-You can also use this for uptime monitors.
-
-## Port
-
-The container listens on **port 80**. Digital Ocean App Platform handles
-TLS/HTTPS termination automatically in front of the container.
+Push a new commit — DO App Platform redeploys automatically.
